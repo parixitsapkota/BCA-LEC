@@ -7,18 +7,19 @@
 #define SUBJECTS 5
 
 int main() {
-  float marks[5], total = 0, percentage, average;
+  float marks[SUBJECTS], total = 0, percentage, average;
 
-  for (int i = 0; i < 5; ++i) {
-    printf("Enter marks for subject %d : ", i + 1);
+  for (int i = 0; i < SUBJECTS; ++i) {
+    printf("Enter marks for subject %d: ", i + 1);
     scanf("%f", &marks[i]);
   }
 
-  for (int i = 0; i < 5; ++i) {
+  for (int i = 0; i < SUBJECTS; ++i) {
     total += marks[i];
   }
-  average = total / 5;
-  percentage = (total / (SUBJECTS * FULL_MARKS) ) * FULL_MARKS;
+
+  average = total / SUBJECTS;
+  percentage = (total / (SUBJECTS * FULL_MARKS)) * 100;
 
   printf("== Result ==\n");
   printf("Total : %.2f\n", total);
